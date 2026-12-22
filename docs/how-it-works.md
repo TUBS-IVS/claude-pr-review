@@ -336,9 +336,10 @@ in the Console.
   valid, a test, and a line in CHANGELOG.md; a key that old configs must add is a new major version.
 - Keep the review advisory until its findings have been checked against real PRs; making it a required check is a
   separate decision of each repository.
-- The pinned CLI version (`CLAUDE_CODE_VERSION` in review.yml) changes only through a pull request. Every Monday
+- The pinned CLI version (`claude-code-version.txt`) changes only through a pull request. Every Monday
   `bump-claude-code.yml` compares it with the newest npm release and, when that is newer, runs the tests and opens
-  one (`bump/claude-code-<version>`). A pull request of the GITHUB_TOKEN starts no other workflow: start Tests by
+  one (`bump/claude-code-<version>`). Keep the pin out of `.github/workflows/`: GitHub rejects a push of the
+  GITHUB_TOKEN that changes a file there. A pull request of the GITHUB_TOKEN starts no other workflow: start Tests by
   hand on it, and test it from a calling repository like any change of the workflow, because the pin also decides
   what a model alias resolves to. The job needs the repository setting "Allow GitHub Actions to create and approve
   pull requests".

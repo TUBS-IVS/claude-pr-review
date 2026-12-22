@@ -2071,16 +2071,22 @@ def test_the_reusable_workflow_wires_the_gate_and_the_rounds():
     _no_label_names(text)
 
 
-def test_the_bump_workflow_finds_the_cli_pin():
-    # bump-claude-code.yml reads and rewrites the pin with a line regex; the pin must stay in that one form.
-    pins = re.findall(r'(?m)^      CLAUDE_CODE_VERSION: "(\d+\.\d+\.\d+)"$', _WORKFLOW.read_text(encoding="utf-8"))
-    assert len(pins) == 1
-    bump_text = (_WORKFLOW.parent / "bump-claude-code.yml").read_text(encoding="utf-8")
-    assert r's/^      CLAUDE_CODE_VERSION: "([0-9]+\.[0-9]+\.[0-9]+)"$/\1/p' in bump_text
-    assert r's/^(      CLAUDE_CODE_VERSION: )\"[0-9.]+\"$/' in bump_text
-    bump = yaml.safe_load(bump_text)
+def test_the_cli_pin_is_a_file_the_bump_workflow_may_push():
+    # GitHub rejects a push of the GITHUB_TOKEN that changes a file under .github/workflows/. With the pin in
+    # review.yml every weekly bump from 2026-11-16 to 2026-12-21 failed that way, so the pin is a file of its own.
+    assert re.fullmatch(r"\d+\.\d+\.\d+\n", (_REPO / "claude-code-version.txt").read_text(encoding="utf-8"))
+    bump = yaml.safe_load((_WORKFLOW.parent / "bump-claude-code.yml").read_text(encoding="utf-8"))
+    bump_runs = _runs(bump["jobs"]["bump"])
+    assert "> claude-code-version.txt" in bump_runs and ".github/workflows" not in bump_runs
     assert set(_yaml_on(bump)) == {"schedule", "workflow_dispatch"}
     assert bump["permissions"] == {"contents": "read"}
+    # The review installs that pin from the tool it fetched at the workflow's own commit, never from the
+    # checkout of the reviewed pull request, and review.yml holds no second pin.
+    text = _WORKFLOW.read_text(encoding="utf-8")
+    review_runs = _runs(yaml.safe_load(text)["jobs"]["review"])
+    assert review_runs.index("$tool_dir/claude_review.py") < review_runs.index('$(dirname "$TOOL")/claude-code-version.txt') \
+        < review_runs.index("npm install --global")
+    assert not re.search(r"\d+\.\d+\.\d{2,}", text)
 
 
 def test_both_jobs_run_the_script_of_the_workflows_own_version():
