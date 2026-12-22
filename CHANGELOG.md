@@ -3,6 +3,14 @@
 Every release is a tag `vMAJOR.MINOR.PATCH`; the major tag (`v1`) moves to the newest release of its
 major version, and callers name the major tag (README.md, "Versions"). The newest release comes first.
 
+## Unreleased
+
+- The weekly `bump-claude-code.yml` can push its branch again: the pinned Claude Code CLI version moved from
+  `review.yml` to `claude-code-version.txt`. Its scheduled runs from 2026-11-16 to 2026-12-21 failed, because GitHub
+  rejects a push of the GITHUB_TOKEN that changes a workflow file.
+- `review.yml` installs the version named in that file of the review tool it fetched, and stops with an error when the
+  file holds no version. The version itself is unchanged (2.1.355).
+
 ## v1.5.1 (2026-12-22)
 
 - Claude Code CLI 2.1.355 (was 2.1.322). Opus 5.6 (`claude-opus-5-6`) and Sonnet 5.6 (`claude-sonnet-5-6`) were added
