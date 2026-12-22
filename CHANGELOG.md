@@ -3,7 +3,7 @@
 Every release is a tag `vMAJOR.MINOR.PATCH`; the major tag (`v1`) moves to the newest release of its
 major version, and callers name the major tag (README.md, "Versions"). The newest release comes first.
 
-## v1.5.1 (unreleased)
+## v1.5.1 (2026-12-22)
 
 - Claude Code CLI 2.1.355 (was 2.1.322). Opus 5.6 (`claude-opus-5-6`) and Sonnet 5.6 (`claude-sonnet-5-6`) were added
   in 2.1.354 (Claude Code changelog). A tier that names the alias `opus` or `sonnet` resolves to them from this
