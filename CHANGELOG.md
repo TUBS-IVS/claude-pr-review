@@ -3,6 +3,14 @@
 Every release is a tag `vMAJOR.MINOR.PATCH`; the major tag (`v1`) moves to the newest release of its
 major version, and callers name the major tag (README.md, "Versions"). The newest release comes first.
 
+## v1.5.1 (2026-12-22)
+
+- Claude Code CLI 2.1.355 (was 2.1.322). Opus 5.6 (`claude-opus-5-6`) and Sonnet 5.6 (`claude-sonnet-5-6`) were added
+  in 2.1.354 (Claude Code changelog). A tier that names the alias `opus` or `sonnet` resolves to them from this
+  release on; a tier with a full model id keeps its model.
+- Patch release: the config keys, the caller's interface, the artifact names, the findings record and the state block
+  are unchanged.
+
 ## v1.5.0 (2026-11-12)
 
 Further rounds cost less: they start where the last review ended, read what the push changed, and a small push is
