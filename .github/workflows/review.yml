@@ -157,7 +157,7 @@ jobs:
       # Claude Code CLI, pinned for reproducible review behaviour. The pinned version also decides what
       # a model alias in a tier (`fable`, `opus`) resolves to. bump-claude-code.yml opens a pull request
       # when npm has a newer release; keep this line in this exact form, that workflow rewrites it.
-      CLAUDE_CODE_VERSION: "2.1.322"
+      CLAUDE_CODE_VERSION: "2.1.355"
       CONFIG: ${{ inputs.config }}
       TIER: ${{ needs.classify.outputs.tier }}
       MODEL: ${{ needs.classify.outputs.model }}
